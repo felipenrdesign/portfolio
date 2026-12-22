@@ -177,7 +177,7 @@ Artista 3D
 Generalista 3D
 Diretor de Arte
 Creative Technologist</div>
-    <p class="muted" style="margin:0">Experiências: copie os tópicos dos arquivos <span class="mono">03-curriculo-motion.md</span> e <span class="mono">03-curriculo-3d.md</span>. Use as mesmas datas do currículo.</p>
+    <p class="muted" style="margin:0">Experiências: copie os tópicos do arquivo <span class="mono">03-curriculo-base.md</span>. Use as mesmas datas do currículo.</p>
   </div>
 </section>
 
@@ -189,7 +189,7 @@ Creative Technologist</div>
       <div><label>Empresa</label><input type="text" name="empresa" required></div>
       <div><label>Vaga</label><input type="text" name="vaga" required></div>
       <div><label>Link</label><input type="url" name="link" placeholder="https://"></div>
-      <div><label>Currículo usado</label><select name="cv"><option>Motion</option><option>3D</option></select></div>
+      <div><label>Currículo usado</label><input type="text" name="cv" placeholder="ex.: 2027-01-05-estudio-artista3d"></div>
       <div><label>Modelo</label><select name="modelo"><option>Remoto</option><option>Híbrido</option><option>Presencial</option></select></div>
       <div><label>Salário informado</label><input type="text" name="salario" placeholder="ex.: R$ 7.000"></div>
       <div><label>Data de envio</label><input type="date" name="data" required></div>
@@ -267,8 +267,8 @@ var ST_COR = {"Enviada":"var(--txt3)","Em análise":"var(--azul)","Entrevista":"
 var FASES = [
  {id:"f1",nome:"Fundação",ini:"2026-12-22",fim:"2026-12-28",obj:"Site, currículo e LinkedIn na versão final. Primeiras candidaturas já nesta semana.",tarefas:[
   ["f1a","Mesclar o PR #38 do blogger-template e colar o XML no Blogger","Tema › Editar HTML. Corrige formação, datas, erros de digitação e porcentagens."],
-  ["f1b","Revisar os currículos Motion e 3D","Arquivos 03-curriculo-motion.md e 03-curriculo-3d.md."],
-  ["f1c","Exportar os dois currículos em PDF","Cole num Google Docs, fonte simples, e exporte em PDF. Nome: Felipe-Nunes-Rodrigues-Motion.pdf e -3D.pdf."],
+  ["f1b","Revisar o currículo base","Arquivo 03-curriculo-base.md. Cada vaga recebe uma versão adaptada pelo Kiro."],
+  ["f1c","Exportar o currículo base em PDF","Cole num Google Docs, fonte simples, e exporte em PDF. Nome: Felipe-Nunes-Rodrigues-Curriculo.pdf."],
   ["f1d","Trocar o PDF do botão \"PDF\" do site pelo currículo novo","Substitua o arquivo no mesmo link do Google Drive para não mexer no tema."],
   ["f1e","Aplicar o checklist da aba LinkedIn","Título, Sobre, experiências, competências, Open to Work."],
   ["f1f","Testar todos os links do site numa janela anônima","Google Drive, vídeos do GitHub, catbox, apps."],
@@ -304,7 +304,7 @@ var FASES = [
 
 var HOJE = [
  ["h1","Buscar vagas por 30 minutos","LinkedIn, Gupy, Hitmarker, ArtStation Jobs."],
- ["h2","Enviar 1 ou 2 candidaturas com currículo adaptado","Copie as palavras-chave da vaga que você realmente domina."],
+ ["h2","Enviar 1 ou 2 candidaturas com currículo adaptado","Mande o texto da vaga para o Kiro adaptar o currículo e a carta."],
  ["h3","Registrar as candidaturas no painel",""],
  ["h4","Conectar com 3 pessoas da área","Recrutadores, artistas de estúdios, ex-colegas."],
  ["h5","Praticar inglês por 20 minutos","Ouvir e falar: vídeos de breakdown 3D em inglês, repetir em voz alta."],
