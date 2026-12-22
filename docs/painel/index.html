@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de Carreira · Felipe N. Rodrigues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1f1f1f; --txt:#fff; --txt2:#d6d7da; --txt3:#989b9f; --borda:#56585c;
+  --rosa:#f1b8dd; --lilas:#868afd; --lilas2:#a9acff; --lilas-txt:#c9cbff; --azul:#b0d4f0; --amarelo:#f9ed69;
+  --grad:linear-gradient(225deg,#f1b8dd 0%,#868afd 100%);
+  --vidro:rgba(255,255,255,.06); --vidro-borda:rgba(255,255,255,.16);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--txt); font:400 16px/1.55 Mulish,system-ui,sans-serif; min-height:100vh;
+  background:
+    radial-gradient(circle at 92% 6%, rgba(134,138,253,.30) 0, transparent 36%),
+    radial-gradient(circle at 0% 100%, rgba(241,184,221,.14) 0, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='1.8' cy='1.4' r='1.7' fill='white' fill-opacity='.10'/%3E%3C/svg%3E"),
+    var(--bg);
+  background-attachment:fixed;
+}
+a{color:var(--lilas-txt)}
+h1,h2,h3,.mono{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:-.02em}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 80px}
+header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+header h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0;letter-spacing:-.045em}
+header p{margin:6px 0 0;color:var(--txt3)}
+.card{background:var(--vidro);border:1px solid var(--vidro-borda);border-radius:22px;padding:20px;box-shadow:0 8px 32px rgba(0,0,0,.3);margin-bottom:18px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat .n{font:700 34px/1 "JetBrains Mono",monospace}
+.stat .l{color:var(--txt3);font-size:14px;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;position:sticky;top:8px;z-index:5;padding:8px;border-radius:28px;background:rgba(31,31,31,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);width:max-content;max-width:100%}
+.pill{border:1px solid #fff;border-radius:9999px;background:transparent;color:#fff;font:700 14px Mulish,sans-serif;padding:8px 16px;cursor:pointer}
+.pill:hover{border-color:var(--lilas2);color:var(--lilas-txt)}
+.pill.on{background:#fff;color:#1f1f1f}
+.pill.sm{padding:5px 12px;font-size:13px}
+.selo{display:inline-block;border:1px solid currentColor;border-radius:9999px;padding:1px 10px;font:700 12px "JetBrains Mono",monospace;vertical-align:middle}
+section{display:none} section.on{display:block}
+/* barras no estilo .progress_inner do tema */
+.prog{margin:10px 0 4px}
+.prog .top{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px}
+.prog .bg{height:4px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden}
+.prog .bar{height:100%;background:var(--grad);width:0;transition:width .5s}
+/* listas de tarefas */
+.tarefa{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.tarefa:first-of-type{border-top:0}
+.tarefa input{appearance:none;flex:0 0 22px;height:22px;border:2px solid var(--c,#fff);border-radius:50%;margin:1px 0 0;cursor:pointer;display:grid;place-content:center}
+.tarefa input:checked{background:var(--c,#fff)}
+.tarefa input:checked::after{content:"";width:5px;height:10px;border:solid #1f1f1f;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.tarefa.feita .txt b{text-decoration:line-through;color:var(--txt3)}
+.tarefa .txt{flex:1}
+.tarefa .txt b{display:block;font-weight:700}
+.tarefa .txt small{color:var(--txt3);display:block}
+.fase{border-left:3px solid var(--c);padding-left:16px}
+.fase h3{margin:0;font-size:20px;color:var(--c)}
+.fase .datas{color:var(--txt3);font:400 13px "JetBrains Mono",monospace}
+.num{display:inline-grid;place-content:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#1f1f1f;font:700 14px "JetBrains Mono",monospace;margin-right:8px;vertical-align:middle}
+.atual{outline:1px solid var(--c);outline-offset:6px;border-radius:4px}
+.box-final{background:linear-gradient(160deg,rgba(134,138,253,.32),rgba(241,184,221,.14));border:1px solid rgba(201,203,255,.4)}
+.copiar{position:relative;background:#121212;border:1px solid var(--borda);border-radius:14px;padding:14px 14px 14px;white-space:pre-wrap;font-size:15px;color:var(--txt2);margin:8px 0 14px}
+.copiar button{position:absolute;top:8px;right:8px}
+label{display:block;font-size:13px;color:var(--txt3);margin-bottom:4px}
+input[type=text],input[type=url],input[type=date],select,textarea{width:100%;background:#121212;border:1px solid var(--borda);border-radius:12px;color:#fff;font:400 15px Mulish,sans-serif;padding:9px 12px}
+textarea{min-height:70px}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid rgba(255,255,255,.08);vertical-align:top}
+th{font:700 12px "JetBrains Mono",monospace;color:var(--txt3);text-transform:uppercase}
+.tbl{overflow-x:auto}
+.st{font:700 12px "JetBrains Mono",monospace;border-radius:9999px;padding:2px 9px;border:1px solid}
+.alerta{color:var(--amarelo)}
+.muted{color:var(--txt3)}
+ul.l{margin:6px 0;padding-left:20px} ul.l li{margin:4px 0}
+footer{color:var(--txt3);font-size:13px;margin-top:30px}
+@media (max-width:600px){.card{padding:16px;border-radius:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Painel de <span class="grad">Carreira</span></h1>
+    <p>Felipe N. Rodrigues · Meta: vaga de Motion Designer ou Artista 3D até <b>28/02/2027</b> · remoto · a partir de R$ 6 mil</p>
+  </div>
+  <div class="mono" id="contagem" style="text-align:right"></div>
+</header>
+
+<div class="grid g4">
+  <div class="card stat"><div class="n grad" id="s-geral">0%</div><div class="l">do plano concluído</div></div>
+  <div class="card stat"><div class="n" id="s-semana">0</div><div class="l">candidaturas nesta semana (meta 5 a 10)</div></div>
+  <div class="card stat"><div class="n" id="s-total">0</div><div class="l">candidaturas no total</div></div>
+  <div class="card stat"><div class="n" id="s-entrev">0</div><div class="l">entrevistas</div></div>
+</div>
+
+<nav id="abas">
+  <button class="pill on" data-aba="hoje">Hoje</button>
+  <button class="pill" data-aba="etapas">Etapas</button>
+  <button class="pill" data-aba="linkedin">LinkedIn</button>
+  <button class="pill" data-aba="vagas">Candidaturas</button>
+  <button class="pill" data-aba="regras">Como funciona</button>
+</nav>
+
+<!-- HOJE -->
+<section id="hoje" class="on">
+  <div class="card">
+    <h2 style="margin:0 0 2px">Rotina de <span class="grad" id="hoje-data"></span></h2>
+    <p class="muted" style="margin:0 0 10px">A lista zera todo dia. Dias com pelo menos 5 itens feitos contam na sequência.</p>
+    <div class="prog"><div class="top"><span>Hoje</span><span id="hoje-pct">0%</span></div><div class="bg"><div class="bar" id="hoje-bar"></div></div></div>
+    <div id="lista-hoje"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin:0 0 6px">Tarefa da semana</h3>
+      <div id="semanal"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px">Próximas tarefas da etapa atual</h3>
+      <div id="proximas"></div>
+      <p class="muted" style="margin:10px 0 0">Sequência atual: <b id="streak" class="mono">0</b> dia(s).</p>
+    </div>
+  </div>
+  <div class="card" id="followups-card">
+    <h3 style="margin:0 0 6px">Follow-ups vencidos</h3>
+    <div id="followups" class="muted">Nenhum.</div>
+  </div>
+</section>
+
+<!-- ETAPAS -->
+<section id="etapas">
+  <div id="lista-fases"></div>
+</section>
+
+<!-- LINKEDIN -->
+<section id="linkedin">
+  <div class="card">
+    <h2 style="margin:0 0 4px">LinkedIn <span class="grad">versão final</span></h2>
+    <p class="muted" style="margin:0">Faça tudo de uma vez, na Etapa 1. Depois só entram novos trabalhos em Destaques e posts semanais. Os textos abaixo usam só experiência comprovada.</p>
+    <div class="prog"><div class="top"><span>Checklist do perfil</span><span id="li-pct">0%</span></div><div class="bg"><div class="bar" id="li-bar"></div></div></div>
+    <div id="lista-linkedin"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0">Título (headline)</h3>
+    <div class="copiar" id="li-titulo">Motion Designer & Artista 3D | Blender • After Effects • Unreal Engine | Ex-Diretor de Arte Grupo Cical (Chevrolet, Honda, Nissan) | Games e Tecnologia</div>
+    <h3 style="margin:0">Sobre</h3>
+    <div class="copiar" id="li-sobre">Sou motion designer e artista 3D, com 9 anos de experiência em publicidade, audiovisual e eventos.
+
+No Grupo Cical (Chevrolet, Honda e Nissan), fui diretor de arte por 1 ano e 9 meses. Produzi cerca de 80 peças por mês para 7 marcas, entre vídeos publicitários, campanhas digitais, conteúdo em realidade virtual e filtros para Meta. Também modelei em 3D o Chevrolet Bolt EUV e a Chevrolet Silverado, com a cena da Silverado montada no Unreal Engine.
+
+Como freelancer, atendi mais de 35 clientes em motion design, modelagem 3D e pós-produção, e 90% voltaram para novos projetos. Fiz o VFX do filme "Casa Vazia" (Lei Paulo Gustavo), o motion e o troféu 3D dos campeonatos de Counter-Strike 2 e League of Legends no Video Game Show, e modelei equipamentos industriais para a Otzi Metalúrgica.
+
+Também criei o festival nunesnoise, com 5 edições e projeção mapeada ao vivo em TouchDesigner e Resolume. Monto cenas e MetaHumans no Unreal Engine e desenvolvo apps e jogos de navegador com HTML, CSS, JavaScript e IA.
+
+Busco vagas de Motion Designer e Artista 3D em estúdios de games e empresas de tecnologia, remotas ou híbridas.
+
+Portfólio: felipenunesrodrigues.blogspot.com
+Contato: felipe.hasor@gmail.com</div>
+    <h3 style="margin:0">Competências para fixar no topo (5)</h3>
+    <div class="copiar">Motion Design
+Modelagem 3D
+Adobe After Effects
+Blender
+Direção de Arte</div>
+    <h3 style="margin:0">Cargos no "Open to Work" (visível só para recrutadores)</h3>
+    <div class="copiar">Motion Designer
+Artista 3D
+Generalista 3D
+Diretor de Arte
+Creative Technologist</div>
+    <p class="muted" style="margin:0">Experiências: copie os tópicos dos arquivos <span class="mono">03-curriculo-motion.md</span> e <span class="mono">03-curriculo-3d.md</span>. Use as mesmas datas do currículo.</p>
+  </div>
+</section>
+
+<!-- CANDIDATURAS -->
+<section id="vagas">
+  <div class="card">
+    <h2 style="margin:0 0 10px">Nova <span class="grad">candidatura</span></h2>
+    <form id="f-vaga" class="form">
+      <div><label>Empresa</label><input type="text" name="empresa" required></div>
+      <div><label>Vaga</label><input type="text" name="vaga" required></div>
+      <div><label>Link</label><input type="url" name="link" placeholder="https://"></div>
+      <div><label>Currículo usado</label><select name="cv"><option>Motion</option><option>3D</option></select></div>
+      <div><label>Modelo</label><select name="modelo"><option>Remoto</option><option>Híbrido</option><option>Presencial</option></select></div>
+      <div><label>Salário informado</label><input type="text" name="salario" placeholder="ex.: R$ 7.000"></div>
+      <div><label>Data de envio</label><input type="date" name="data" required></div>
+      <div><label>Status</label><select name="status"></select></div>
+      <div style="grid-column:1/-1"><label>Notas (contato, palavras-chave da vaga, o que adaptei)</label><textarea name="notas"></textarea></div>
+      <div style="grid-column:1/-1"><button class="pill" type="submit">Salvar candidatura</button> <span class="muted" id="f-msg"></span></div>
+    </form>
+  </div>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">Funil</h3>
+      <div id="funil" class="mono muted"></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Data</th><th>Empresa / vaga</th><th>CV</th><th>Status</th><th>Follow-up</th><th></th></tr></thead>
+      <tbody id="t-vagas"></tbody>
+    </table></div>
+    <p class="muted" id="t-vazia">Nenhuma candidatura ainda.</p>
+  </div>
+</section>
+
+<!-- REGRAS -->
+<section id="regras">
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin:0 0 6px"><span class="num" style="--c:var(--rosa)">1</span>Duas frentes</h3>
+      <ul class="l">
+        <li><b>Frente A, emprego:</b> Motion Designer e Artista 3D, priorizando estúdios de games e empresas de tecnologia.</li>
+        <li><b>Frente B, estudo:</b> caminho para Technical Artist. Só entra no currículo depois de virar projeto publicado.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px"><span class="num" style="--c:var(--lilas2)">2</span>Só o que é comprovado</h3>
+      <p style="margin:0">Currículo, LinkedIn e site só citam ferramentas e resultados que aparecem no portfólio, no LinkedIn ou num projeto real. Se a vaga pede algo que falta, anote em "Notas" e transforme em estudo.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px"><span class="num" style="--c:var(--azul)">3</span>Números da busca</h3>
+      <ul class="l">
+        <li>5 a 10 candidaturas por semana, cada uma com o currículo adaptado.</li>
+        <li>Follow-up 7 dias depois do envio, uma vez só.</li>
+        <li>Depois de 20 candidaturas com menos de 2 respostas: revisar currículo e reel antes de continuar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px"><span class="num" style="--c:var(--amarelo)">4</span>Onde procurar</h3>
+      <ul class="l">
+        <li>LinkedIn Vagas (filtro "Remoto" e "Últimas 24 h")</li>
+        <li>Gupy, Indeed, Glassdoor</li>
+        <li>Games: Hitmarker, ArtStation Jobs, páginas de carreira dos estúdios</li>
+        <li>Exterior: só vagas que aceitam inglês de leitura ou que contratam no Brasil</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card box-final">
+    <h3 style="margin:0 0 6px">Backup do progresso</h3>
+    <p style="margin:0 0 10px">O progresso fica salvo só neste navegador. Baixe um backup toda sexta-feira e importe se trocar de computador ou celular.</p>
+    <button class="pill" id="b-export">Baixar backup</button>
+    <label class="pill" style="display:inline-block;color:#fff;font-size:14px;margin:0">Importar backup<input type="file" id="b-import" accept="application/json" hidden></label>
+    <span class="muted" id="b-msg"></span>
+  </div>
+</section>
+
+<footer>Painel criado com o Kiro · plano iniciado em 22/12/2026 · dados guardados no localStorage do navegador.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var PRAZO = new Date(2027,1,28,23,59);
+var KEY = "fnr-painel-v1";
+var CORES = ["var(--rosa)","var(--lilas2)","var(--azul)","var(--amarelo)"];
+var STATUS = ["Enviada","Em análise","Entrevista","Teste prático","Proposta","Recusada","Sem resposta"];
+var ST_COR = {"Enviada":"var(--txt3)","Em análise":"var(--azul)","Entrevista":"var(--lilas2)","Teste prático":"var(--lilas2)","Proposta":"var(--amarelo)","Recusada":"#ff8f8f","Sem resposta":"var(--borda)"};
+
+var FASES = [
+ {id:"f1",nome:"Fundação",ini:"2026-12-22",fim:"2026-12-28",obj:"Site, currículo e LinkedIn na versão final. Primeiras candidaturas já nesta semana.",tarefas:[
+  ["f1a","Mesclar o PR #38 do blogger-template e colar o XML no Blogger","Tema › Editar HTML. Corrige formação, datas, erros de digitação e porcentagens."],
+  ["f1b","Revisar os currículos Motion e 3D","Arquivos 03-curriculo-motion.md e 03-curriculo-3d.md."],
+  ["f1c","Exportar os dois currículos em PDF","Cole num Google Docs, fonte simples, e exporte em PDF. Nome: Felipe-Nunes-Rodrigues-Motion.pdf e -3D.pdf."],
+  ["f1d","Trocar o PDF do botão \"PDF\" do site pelo currículo novo","Substitua o arquivo no mesmo link do Google Drive para não mexer no tema."],
+  ["f1e","Aplicar o checklist da aba LinkedIn","Título, Sobre, experiências, competências, Open to Work."],
+  ["f1f","Testar todos os links do site numa janela anônima","Google Drive, vídeos do GitHub, catbox, apps."],
+  ["f1g","Fechar o roteiro do reel com o Kiro","Lista de cenas com os vídeos de docs/media/video."],
+  ["f1h","Enviar as 3 primeiras candidaturas","Com o currículo atual. Não espere o reel."]
+ ]},
+ {id:"f2",nome:"Vitrine",ini:"2026-12-29",fim:"2027-01-11",obj:"Reel publicado e trabalhos 3D apresentados do jeito que estúdios pedem.",tarefas:[
+  ["f2a","Editar o reel de Motion (60 a 90 s)","Melhores cenas primeiro: Cical, veículos, Casa Vazia, nunesnoise."],
+  ["f2b","Editar o reel de 3D (60 a 90 s)","Veículos, Otzi, Personagem com rig, MetaHumans, Unreal."],
+  ["f2c","Publicar os reels no YouTube ou Vimeo","Título: \"Felipe Nunes Rodrigues · Motion Reel 2027\"."],
+  ["f2d","Colocar o link do reel no site, no lugar de um conteúdo existente","Só texto e link. Sem mudar o layout."],
+  ["f2e","Criar o perfil no ArtStation com 6 a 8 trabalhos 3D","Para cada um: render final, wireframe e, se tiver, os mapas de textura."],
+  ["f2f","Montar o breakdown de 2 projetos 3D","Otzi e Veículos: wireframe, etapas e render final."],
+  ["f2g","LinkedIn: adicionar reel, site e Astour em Destaques",""],
+  ["f2h","Enviar 10 candidaturas na quinzena",""]
+ ]},
+ {id:"f3",nome:"Busca ativa",ini:"2027-01-12",fim:"2027-02-08",obj:"Volume constante de candidaturas, contatos e presença no LinkedIn.",tarefas:[
+  ["f3a","Enviar 32 candidaturas no período (8 por semana)","Registre todas na aba Candidaturas."],
+  ["f3b","Pedir 2 recomendações escritas no LinkedIn","Colegas do Grupo Cical e clientes recorrentes."],
+  ["f3c","Publicar 4 posts no LinkedIn (1 por semana)","Use o guia docs/padrao-posts-linkedin.md: breakdown, bastidores do reel, Astour."],
+  ["f3d","Mandar mensagem para 20 recrutadores ou artistas de estúdios","Mensagem curta, com link do reel."],
+  ["f3e","Frente B: fazer 1 asset game-ready com texturas PBR","Publicar no ArtStation. Só depois disso a ferramenta usada entra no currículo."],
+  ["f3f","Revisar o funil depois de 20 candidaturas","Se tiver menos de 2 respostas, ajustar currículo e reel."]
+ ]},
+ {id:"f4",nome:"Entrevistas e proposta",ini:"2027-02-09",fim:"2027-02-28",obj:"Converter entrevistas em proposta de pelo menos R$ 6 mil.",tarefas:[
+  ["f4a","Escrever respostas para 10 perguntas comuns","Formato situação, ação, resultado, usando casos reais da Cical e dos freelas."],
+  ["f4b","Preparar uma apresentação de portfólio de 10 minutos","3 projetos: problema, processo, resultado."],
+  ["f4c","Gravar um pitch de 1 minuto em português e outro em inglês","Para vagas no exterior."],
+  ["f4d","Definir o piso de negociação","CLT a partir de R$ 6 mil. PJ: some férias, 13º e FGTS, cerca de 40% a mais."],
+  ["f4e","Seguir com as candidaturas até assinar","Não pare a busca enquanto não houver proposta assinada."]
+ ]}
+];
+
+var HOJE = [
+ ["h1","Buscar vagas por 30 minutos","LinkedIn, Gupy, Hitmarker, ArtStation Jobs."],
+ ["h2","Enviar 1 ou 2 candidaturas com currículo adaptado","Copie as palavras-chave da vaga que você realmente domina."],
+ ["h3","Registrar as candidaturas no painel",""],
+ ["h4","Conectar com 3 pessoas da área","Recrutadores, artistas de estúdios, ex-colegas."],
+ ["h5","Praticar inglês por 20 minutos","Ouvir e falar: vídeos de breakdown 3D em inglês, repetir em voz alta."],
+ ["h6","1 hora de portfólio ou da tarefa da etapa atual",""],
+ ["h7","Responder mensagens e e-mails de recrutadores",""]
+];
+
+var SEMANA = {
+ 1:["Segunda","Planejar a semana: escolher as 5 a 10 vagas-alvo."],
+ 2:["Terça","Adaptar o currículo para as vagas escolhidas."],
+ 3:["Quarta","Publicar o post semanal no LinkedIn."],
+ 4:["Quinta","Estudo da Frente B por 2 horas."],
+ 5:["Sexta","Fazer os follow-ups vencidos, revisar o funil e baixar o backup."],
+ 6:["Sábado","Produzir peça nova para o portfólio ou reel."],
+ 0:["Domingo","Descanso."]
+};
+
+var LINKEDIN = [
+ ["l1","Foto profissional e banner com a identidade do site","Banner 1584 × 396 com fundo #1f1f1f e o gradiente rosa/lilás."],
+ ["l2","Título (headline) da aba LinkedIn",""],
+ ["l3","Texto do Sobre",""],
+ ["l4","Experiências iguais ao currículo, com as mesmas datas","Cical, Freelancer, nunesnoise, Idearq, Fotógrafo."],
+ ["l5","Formação: Bacharelado em Design, PUC Goiás (2015–2021)",""],
+ ["l6","Curso Game Design Document, CULTSP PRO",""],
+ ["l7","Competências: fixar as 5 do topo e remover o que não tem prova",""],
+ ["l8","Open to Work só para recrutadores, com os 5 cargos","Local: Brasil, remoto e híbrido."],
+ ["l9","Destaques: site, reel (quando sair) e Astour",""],
+ ["l10","Idiomas: Português nativo, Inglês leitura técnica",""],
+ ["l11","URL do perfil: linkedin.com/in/felipenrdesign","Já está certa. Só conferir."],
+ ["l12","Informações de contato: e-mail, site e WhatsApp",""]
+];
+
+/* ---------- estado ---------- */
+var db;
+try{ db = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ db = {}; }
+db.feito = db.feito || {}; db.dias = db.dias || {}; db.vagas = db.vagas || [];
+function salvar(){ localStorage.setItem(KEY, JSON.stringify(db)); render(); }
+
+function iso(d){ var z=function(n){return (n<10?"0":"")+n;}; return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); }
+function br(s){ if(!s) return ""; var p=s.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+function addDias(s,n){ var p=s.split("-"); var d=new Date(+p[0],p[1]-1,+p[2]); d.setDate(d.getDate()+n); return iso(d); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+var hoje = iso(new Date());
+
+function faseAtual(){
+  for(var i=0;i<FASES.length;i++){ if(hoje<=FASES[i].fim) return FASES[i]; }
+  return FASES[FASES.length-1];
+}
+function inicioSemana(){ var d=new Date(); var w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return iso(d); }
+
+function itemHTML(id,t,sub,cor,marcado,grupo){
+  return '<div class="tarefa'+(marcado?' feita':'')+'" style="--c:'+cor+'">'+
+    '<input type="checkbox" data-g="'+grupo+'" data-id="'+id+'"'+(marcado?' checked':'')+' aria-label="'+esc(t)+'">'+
+    '<div class="txt"><b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div></div>';
+}
+function barra(idPct,idBar,v){ document.getElementById(idPct).textContent=v+"%"; document.getElementById(idBar).style.width=v+"%"; }
+
+/* ---------- render ---------- */
+function render(){
+  // contagem
+  var dias = Math.ceil((PRAZO-new Date())/864e5);
+  document.getElementById("contagem").innerHTML = dias>0 ? '<div style="font-size:34px" class="grad">'+dias+'</div><div class="muted" style="font-size:13px">dias até o prazo</div>' : '<div class="alerta">Prazo encerrado</div>';
+
+  // hoje
+  document.getElementById("hoje-data").textContent = br(hoje);
+  var dh = db.dias[hoje] || {};
+  document.getElementById("lista-hoje").innerHTML = HOJE.map(function(h,i){ return itemHTML(h[0],h[1],h[2],CORES[i%4],!!dh[h[0]],"dia"); }).join("");
+  var nh = HOJE.filter(function(h){return dh[h[0]];}).length;
+  barra("hoje-pct","hoje-bar",Math.round(nh/HOJE.length*100));
+  var sw = SEMANA[new Date().getDay()];
+  document.getElementById("semanal").innerHTML = '<p style="margin:0"><span class="selo" style="color:var(--rosa)">'+sw[0]+'</span> '+esc(sw[1])+'</p>';
+
+  // streak
+  var s=0, d=hoje; if(!(db.dias[d] && cont(db.dias[d])>=5)) d=addDias(d,-1);
+  while(db.dias[d] && cont(db.dias[d])>=5){ s++; d=addDias(d,-1); }
+  document.getElementById("streak").textContent = s;
+
+  // fases
+  var fa = faseAtual(), total=0, feitas=0;
+  document.getElementById("lista-fases").innerHTML = FASES.map(function(f,i){
+    var cor=CORES[i%4], n=f.tarefas.filter(function(t){return db.feito[t[0]];}).length;
+    total+=f.tarefas.length; feitas+=n;
+    var pct=Math.round(n/f.tarefas.length*100);
+    return '<div class="card"><div class="fase" style="--c:'+cor+'">'+
+      '<h3><span class="num">'+(i+1)+'</span>'+esc(f.nome)+(f.id===fa.id?' <span class="selo">etapa atual</span>':'')+'</h3>'+
+      '<div class="datas">'+br(f.ini)+' a '+br(f.fim)+'</div><p style="margin:6px 0 0">'+esc(f.obj)+'</p>'+
+      '<div class="prog"><div class="top"><span>Progresso</span><span>'+pct+'%</span></div><div class="bg"><div class="bar" style="width:'+pct+'%"></div></div></div>'+
+      f.tarefas.map(function(t){ return itemHTML(t[0],t[1],t[2],cor,!!db.feito[t[0]],"fase"); }).join("")+
+      '</div></div>';
+  }).join("");
+  document.getElementById("s-geral").textContent = Math.round(feitas/total*100)+"%";
+
+  // próximas
+  var fi = FASES.indexOf(fa);
+  var pend = fa.tarefas.filter(function(t){return !db.feito[t[0]];}).slice(0,3);
+  document.getElementById("proximas").innerHTML = pend.length ? pend.map(function(t){return itemHTML(t[0],t[1],t[2],CORES[fi%4],false,"fase");}).join("") : '<p class="muted">Etapa concluída. Adiante tarefas da próxima.</p>';
+
+  // linkedin
+  document.getElementById("lista-linkedin").innerHTML = LINKEDIN.map(function(l,i){ return itemHTML(l[0],l[1],l[2],CORES[i%4],!!db.feito[l[0]],"fase"); }).join("");
+  var nl = LINKEDIN.filter(function(l){return db.feito[l[0]];}).length;
+  barra("li-pct","li-bar",Math.round(nl/LINKEDIN.length*100));
+
+  // vagas
+  var ini = inicioSemana();
+  document.getElementById("s-semana").textContent = db.vagas.filter(function(v){return v.data>=ini;}).length;
+  document.getElementById("s-total").textContent = db.vagas.length;
+  var chegou = function(v,lst){ return lst.indexOf(v.status)>=0; };
+  var entrev = db.vagas.filter(function(v){return chegou(v,["Entrevista","Teste prático","Proposta"]);}).length;
+  document.getElementById("s-entrev").textContent = entrev;
+  var resp = db.vagas.filter(function(v){return v.status!=="Enviada" && v.status!=="Sem resposta";}).length;
+  document.getElementById("funil").textContent = db.vagas.length+" enviadas · "+resp+" respostas · "+entrev+" entrevistas · "+db.vagas.filter(function(v){return v.status==="Proposta";}).length+" propostas";
+
+  var ord = db.vagas.slice().sort(function(a,b){return a.data<b.data?1:-1;});
+  document.getElementById("t-vazia").style.display = ord.length?"none":"block";
+  document.getElementById("t-vagas").innerHTML = ord.map(function(v){
+    var fu = addDias(v.data,7), venc = !v.fu && v.status==="Enviada" && fu<=hoje;
+    return '<tr><td class="mono">'+br(v.data)+'</td>'+
+      '<td><b>'+esc(v.empresa)+'</b><br>'+(v.link?'<a href="'+esc(v.link)+'" target="_blank" rel="noopener noreferrer">'+esc(v.vaga)+'</a>':esc(v.vaga))+
+      (v.modelo?' <span class="muted">· '+esc(v.modelo)+'</span>':'')+(v.salario?' <span class="muted">· '+esc(v.salario)+'</span>':'')+
+      (v.notas?'<br><small class="muted">'+esc(v.notas)+'</small>':'')+'</td>'+
+      '<td>'+esc(v.cv)+'</td>'+
+      '<td><select data-st="'+v.id+'" style="min-width:130px;border-color:'+ST_COR[v.status]+'">'+STATUS.map(function(s){return '<option'+(s===v.status?' selected':'')+'>'+s+'</option>';}).join("")+'</select></td>'+
+      '<td>'+(v.fu?'<span class="muted">feito</span>':(v.status==="Enviada"?'<span class="'+(venc?'alerta':'muted')+'">'+br(fu)+'</span><br><button class="pill sm" data-fu="'+v.id+'">Marcar feito</button>':'<span class="muted">—</span>'))+'</td>'+
+      '<td><button class="pill sm" data-del="'+v.id+'" aria-label="Apagar">Apagar</button></td></tr>';
+  }).join("");
+
+  var vencidos = db.vagas.filter(function(v){return !v.fu && v.status==="Enviada" && addDias(v.data,7)<=hoje;});
+  document.getElementById("followups").innerHTML = vencidos.length ? vencidos.map(function(v){return '<div class="tarefa" style="--c:var(--amarelo)"><div class="txt"><b>'+esc(v.empresa)+' · '+esc(v.vaga)+'</b><small>Enviada em '+br(v.data)+'. Mande uma mensagem curta perguntando sobre o processo.</small></div><button class="pill sm" data-fu="'+v.id+'">Feito</button></div>';}).join("") : "Nenhum.";
+}
+function cont(o){ var n=0; for(var k in o) if(o[k]) n++; return n; }
+
+/* ---------- eventos ---------- */
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.matches('input[type=checkbox][data-id]')){
+    if(t.dataset.g==="dia"){ db.dias[hoje]=db.dias[hoje]||{}; db.dias[hoje][t.dataset.id]=t.checked; }
+    else db.feito[t.dataset.id]=t.checked;
+    salvar();
+  } else if(t.matches("select[data-st]")){
+    var v=db.vagas.find(function(x){return x.id===t.dataset.st;}); if(v){ v.status=t.value; salvar(); }
+  }
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.aba){
+    document.querySelectorAll("#abas .pill").forEach(function(x){x.classList.toggle("on",x===b);});
+    document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===b.dataset.aba);});
+  } else if(b.dataset.fu){
+    var v=db.vagas.find(function(x){return x.id===b.dataset.fu;}); if(v){ v.fu=true; salvar(); }
+  } else if(b.dataset.del){
+    if(confirm("Apagar esta candidatura?")){ db.vagas=db.vagas.filter(function(x){return x.id!==b.dataset.del;}); salvar(); }
+  } else if(b.classList.contains("cp")){
+    var txt=b.parentNode.firstChild.textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar";},1500);},function(){b.textContent="Selecione e copie";});
+  }
+});
+document.querySelectorAll(".copiar").forEach(function(el){
+  var b=document.createElement("button"); b.className="pill sm cp"; b.type="button"; b.textContent="Copiar"; el.appendChild(b);
+});
+
+var f=document.getElementById("f-vaga");
+f.status.innerHTML = STATUS.map(function(s){return "<option>"+s+"</option>";}).join("");
+f.data.value = hoje;
+f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var link=f.link.value.trim(); if(link && !/^https?:\/\//i.test(link)) link="";
+  db.vagas.push({id:Date.now().toString(36),empresa:f.empresa.value.trim(),vaga:f.vaga.value.trim(),link:link,cv:f.cv.value,modelo:f.modelo.value,salario:f.salario.value.trim(),data:f.data.value,status:f.status.value,notas:f.notas.value.trim(),fu:false});
+  f.reset(); f.data.value=hoje; f.status.value="Enviada";
+  document.getElementById("f-msg").textContent="Salva.";
+  salvar();
+});
+
+document.getElementById("b-export").addEventListener("click",function(){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
+  a.download="painel-carreira-"+hoje+".json"; a.click();
+});
+document.getElementById("b-import").addEventListener("change",function(e){
+  var file=e.target.files[0]; if(!file) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{ var d=JSON.parse(r.result); if(typeof d!=="object"||!Array.isArray(d.vagas)) throw 0;
+      db={feito:d.feito||{},dias:d.dias||{},vagas:d.vagas}; salvar(); document.getElementById("b-msg").textContent="Backup importado.";
+    }catch(err){ document.getElementById("b-msg").textContent="Arquivo inválido."; }
+  };
+  r.readAsText(file);
+});
+
+render();
+})();
+</script>
+</body>
+</html>
